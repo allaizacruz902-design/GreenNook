@@ -80,7 +80,7 @@ DOCTYPE html>
                             <h4>Monstera Plant</h4>
                             <p>Beautiful tropical houseplant</p>
                             <p class="fw-bold">₱550.00</p>
-                            <button onclick="addToCart('Monstera Plant',550)" class="btn btn-green w-100">Add to Cart</button>
+                            <button onclick="addToCart('Monstera Plant', 550)" class="btn btn-green w-100">Add to Cart</button>
                         </div>
                     </div>
                 </div>
@@ -90,7 +90,7 @@ DOCTYPE html>
                             <h4>Snake Plant</h4>
                             <p>Low maintenance air purifying plant</p>
                             <p class="fw-bold">₱320.00</p>
-                            <button onclick="addToCart('Snake Plant',320)" class="btn btn-green w-100">Add to Cart</button>
+                            <button onclick="addToCart('Snake Plant', 320)" class="btn btn-green w-100">Add to Cart</button>
                         </div>
                     </div>
                 </div>
@@ -100,7 +100,7 @@ DOCTYPE html>
                             <h4>Succulent Set</h4>
                             <p>Cute and easy to grow succulents</p>
                             <p class="fw-bold">₱280.00</p>
-                            <button onclick="addToCart('Succulent Set',280)" class="btn btn-green w-100">Add to Cart</button>
+                            <button onclick="addToCart('Succulent Set', 280)" class="btn btn-green w-100">Add to Cart</button>
                         </div>
                     </div>
                 </div>
@@ -178,14 +178,14 @@ DOCTYPE html>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
     <script>
         let cart = [];
 
         function renderCart(){
             const cartList = document.getElementById("cartItems");
             const totalPriceTag = document.getElementById("cartTotal");
-
-            cartList.innerHTML = "";
+             cartList.innerHTML = "";
             let total = 0;
 
             cart.forEach((item, index)=>{
@@ -209,17 +209,17 @@ DOCTYPE html>
             e.preventDefault();
             document.getElementById("orderMessage").classList.remove("d-none");
         })
-    </script>
+
     function escapeHTML(value) {
       return String(value).replace(/[&<>"']/g, char => ({
         "&": "&amp;",
         "<": "&lt;",
         ">": "&gt;",
-        '"': "&quot;",
+        "\"": "&quot;",
         "'": "&#039;"
       })[char]);
     }
-            
+
         document.getElementById("checkoutForm")
 .addEventListener("submit", function(event) {
   event.preventDefault();
@@ -236,7 +236,6 @@ DOCTYPE html>
   alert(✅ Thank you, ${name}!\nYour order has been submitted!);
   this.reset();
 });
-    </script>
-
+</script>
 </body>
 </html>
