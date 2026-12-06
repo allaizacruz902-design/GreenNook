@@ -1,480 +1,68 @@
-<!DOCTYPE html>
+DOCTYPE html>
 <html lang="en">
-<head>
+<head><!
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GreenNook — Local Plant Shop & Community Garden</title>
+    <title>GreenNook - Local Plant Shop & Community Garden</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        :root{
+            --green-main:#2E7D32;
+            --green-light:#E8F5E9;
+            --brown:#6D4C41;
         }
-
-        :root {
-            --green-dark: #2d5f38;
-            --green-light: #4a7c59;
-            --green-pale: #8fb996;
-            --cream: #f7f5ee;
-            --brown: #8b5a2b;
+        body{
+            background-color:var(--green-light);
         }
-
-        body {
-            background-color: var(--cream);
-            color: #333;
-            line-height: 1.6;
+        .navbar-bg{
+            background-color:var(--green-main);
         }
-
-        
-        nav {
-            background: var(--green-dark);
-            padding: 1rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        .btn-green{
+            background-color:var(--green-main);
+            color:white;
         }
-
-        .logo {
-            color: white;
-            font-size: 1.5rem;
-            font-weight: bold;
-            text-decoration: none;
+        .btn-green:hover{
+            background-color:#1B5E20;
+            color:white;
         }
-
-        .logo span {
-            color: var(--green-pale);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--green-pale);
-        }
-
-        .menu-toggle {
-            display: none;
-            flex-direction: column;
-            cursor: pointer;
-        }
-
-        .bar {
-            width: 25px;
-            height: 3px;
-            background: white;
-            margin: 3px 0;
-            transition: 0.3s;
-        }
-
-        
-        .hero {
-            background: linear-gradient(rgba(45, 95, 56, 0.7), rgba(45, 95, 56, 0.7)), url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1200');
-            background-size: cover;
-            background-position: center;
-            min-height: 70vh;
-            display: flex;
-            align-items: center;
-            text-align: center;
-            color: white;
-            padding: 2rem;
-        }
-
-        .hero-content h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-
-        .hero-content p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 0.8rem 2rem;
-            background: var(--green-pale);
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-            transition: background 0.3s;
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn:hover {
-            background: var(--green-light);
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 2px solid white;
-            margin-left: 1rem;
-        }
-
-        .btn-outline:hover {
-            background: white;
-            color: var(--green-dark);
-        }
-
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 3rem 5%;
-        }
-
-        section h2 {
-            text-align: center;
-            font-size: 2rem;
-            color: var(--green-dark);
-            margin-bottom: 3rem;
-            position: relative;
-        }
-
-        section h2::after {
-            content: '';
-            width: 80px;
-            height: 3px;
-            background: var(--green-pale);
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .about-img {
-            background: var(--green-pale);
-            border-radius: 10px;
-            height: 300px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 4rem;
-        }
-
-        
-        .plants-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-        }
-
-        .plant-card {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-            transition: transform 0.3s;
-        }
-
-        .plant-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .plant-img {
-            height: 200px;
-            background: var(--green-pale);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-        }
-
-        .plant-info {
-            padding: 1.5rem;
-        }
-
-        .plant-info h3 {
-            color: var(--green-dark);
-            margin-bottom: 0.5rem;
-        }
-
-        .price {
-            font-size: 1.3rem;
-            font-weight: bold;
-            color: var(--brown);
-            margin-bottom: 1rem;
-        }
-
-        .add-to-cart {
-            width: 100%;
-            padding: 0.7rem;
-            background: var(--green-dark);
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 1rem;
-            transition: background 0.3s;
-        }
-
-        .add-to-cart:hover {
-            background: var(--green-light);
-        }
-
-        
-        .community-box {
-            background: white;
-            padding: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-            text-align: center;
-        }
-
-        
-        .cart-section {
-            background: white;
-            padding: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-            margin-top: 2rem;
-        }
-
-        .cart-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 0;
-            border-bottom: 1px solid #eee;
-        }
-
-        .remove-btn {
-            background: #e74c3c;
-            color: white;
-            border: none;
-            padding: 0.4rem 0.8rem;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-
-        .cart-total {
-            text-align: right;
-            margin-top: 1.5rem;
-            font-size: 1.3rem;
-            font-weight: bold;
-        }
-
-        
-        .form-group {
-            margin-bottom: 1.2rem;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-        }
-
-        input, select, textarea {
-            width: 100%;
-            padding: 0.8rem;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-size: 1rem;
-        }
-
-        
-        .contact-info {
-            background: var(--green-dark);
-            color: white;
-            text-align: center;
-            padding: 3rem 5%;
-        }
-
-        footer {
-            background: #222;
-            color: #aaa;
-            text-align: center;
-            padding: 2rem;
-            font-size: 0.9rem;
-        }
-
-        
-        @media (max-width: 768px) {
-            .menu-toggle {
-                display: flex;
-            }
-
-            .nav-links {
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                background: var(--green-dark);
-                flex-direction: column;
-                padding: 1rem 5%;
-                display: none;
-            }
-
-            .nav-links.active {
-                display: flex;
-            }
-
-            .about-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .hero-content h1 {
-                font-size: 2rem;
-            }
-
-            .btn-outline {
-                margin-left: 0;
-                margin-top: 1rem;
-            }
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        .message {
-            margin-top: 1rem;
-            padding: 1rem;
-            border-radius: 5px;
-            display: none;
-        }
-
-        .message.success {
-            background: #d4edda;
-            color: #155724;
-            display: block;
+        .card-shadow{
+            box-shadow:0 3px 10px #00000022;
         }
     </style>
 </head>
 <body>
-
     
-    <nav>
-        <a href="#" class="logo">🌿 Green<span>Nook</span></a>
-        <div class="menu-toggle" id="mobile-menu">
-            <span class="bar"></span>
-            <span class="bar"></span>
-            <span class="bar"></span>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-bg sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">🌿 GreenNook</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#products">Shop Plants</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#community">Community Garden</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#cart">My Cart</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact Us</a></li>
+                </ul>
+            </div>
         </div>
-        <ul class="nav-links" id="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#plants">Plants</a></li>
-            <li><a href="#community">Community</a></li>
-            <li><a href="#order">Order</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
     </nav>
 
     
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <h1>Welcome to GreenNook 🌱</h1>
-            <p>Your local plant shop & community garden project. Grow with us — one plant at a time.</p>
-            <a href="#plants" class="btn">Shop Plants</a>
-            <a href="#about" class="btn btn-outline">Learn More</a>
-        </div>
-    </section>
-
-    
-    <section id="about">
+    <section id="home" class="py-5">
         <div class="container">
-            <h2>About GreenNook</h2>
-            <div class="about-grid">
-                <div class="about-img">🌿</div>
-                <div>
-                    <h3>More Than Just a Plant Shop</h3>
-                    <p>GreenNook is a local plant shop and community garden project dedicated to bringing nature closer to every home. We believe everyone deserves a little green in their space.</p>
-                    <p>Beyond selling plants, we run a community garden where neighbors come together to learn, grow, and share the joy of gardening. Whether you're a beginner or a seasoned gardener, there's a spot for you here.</p>
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="fw-bold text-success">Welcome to GreenNook!</h1>
+                    <p class="fs-5">Your local plant shop and community garden project. Buy healthy plants and join our community gardening events!</p>
+                    <a href="#products" class="btn btn-green btn-lg mt-2">Shop Now</a>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Plants Section -->
-    <section id="plants" style="background: white;">
-        <div class="container">
-            <h2>Our Plants 🌵</h2>
-            <div class="plants-grid">
-                <div class="plant-card">
-                    <div class="plant-img">🪴</div>
-                    <div class="plant-info">
-                        <h3>Monstera Deliciosa</h3>
-                        <p>Large, split leaves. Great indoors.</p>
-                        <p class="price">₱450.00</p>
-                        <button class="add-to-cart" data-name="Monstera Deliciosa" data-price="450">Add to Cart</button>
-                    </div>
-                </div>
-
-                <div class="plant-card">
-                    <div class="plant-img">🌿</div>
-                    <div class="plant-info">
-                        <h3>Snake Plant</h3>
-                        <p>Low maintenance. Air purifier.</p>
-                        <p class="price">₱250.00</p>
-                        <button class="add-to-cart" data-name="Snake Plant" data-price="250">Add to Cart</button>
-                    </div>
-                </div>
-
-                <div class="plant-card">
-                    <div class="plant-img">🌸</div>
-                    <div class="plant-info">
-                        <h3>Peace Lily</h3>
-                        <p>Beautiful white blooms. Thrives indoors.</p>
-                        <p class="price">₱320.00</p>
-                        <button class="add-to-cart" data-name="Peace Lily" data-price="320">Add to Cart</button>
-                    </div>
-                </div>
-
-                <div class="plant-card">
-                    <div class="plant-img">🌵</div>
-                    <div class="plant-info">
-                        <h3>Small Cactus Set</h3>
-                        <p>Cute & easy to care for. Set of 3.</p>
-                        <p class="price">₱180.00</p>
-                        <button class="add-to-cart" data-name="Small Cactus Set" data-price="180">Add to Cart</button>
-                    </div>
-                </div>
-
-                <div class="plant-card">
-                    <div class="plant-img">🍃</div>
-                    <div class="plant-info">
-                        <h3>Pothos / Money Plant</h3>
-                        <p>Fast grower. Trailing beauty.</p>
-                        <p class="price">₱150.00</p>
-                        <button class="add-to-cart" data-name="Pothos / Money Plant" data-price="150">Add to Cart</button>
-                    </div>
-                </div>
-
-                <div class="plant-card">
-                    <div class="plant-img">🌻</div>
-                    <div class="plant-info">
-                        <h3>Herb Garden Kit</h3>
-                        <p>Basil, mint & rosemary. Complete set.</p>
-                        <p class="price">₱380.00</p>
-                        <button class="add-to-cart" data-name="Herb Garden Kit" data-price="380">Add to Cart</button>
+                <div class="col-md-6 mt-4 mt-md-0">
+                    <div class="card card-shadow p-4">
+                        <h3>🌱 Our Mission</h3>
+                        <p>To spread the love for plants, help the environment, and build a friendly community of plant lovers!</p>
                     </div>
                 </div>
             </div>
@@ -482,23 +70,173 @@
     </section>
 
     
-    <section id="community">
+    <section id="products" class="py-5 bg-white">
         <div class="container">
-            <h2>Community Garden 🌻</h2>
-            <div class="community-box">
-                <h3>Join Our Growing Community!</h3>
-                <p>We host free gardening workshops, seed-swapping events, and maintain a shared community garden space. Come learn how to grow your own food, meet neighbors, and help make our town greener.</p>
-                <p><strong>Next Workshop:</strong> Every Saturday, 8:00 AM — 10:00 AM at GreenNook Garden Area</p>
-                <p style="margin-top: 1rem;">🌱 Everyone is welcome — beginners included!</p>
+            <h2 class="text-center fw-bold text-success mb-5">Our Plants For Sale</h2>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="card card-shadow h-100">
+                        <div class="card-body">
+                            <h4>Monstera Plant</h4>
+                            <p>Beautiful tropical houseplant</p>
+                            <p class="fw-bold">₱550.00</p>
+                            <button onclick="addToCart('Monstera Plant',550)" class="btn btn-green w-100">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card card-shadow h-100">
+                        <div class="card-body">
+                            <h4>Snake Plant</h4>
+                            <p>Low maintenance air purifying plant</p>
+                            <p class="fw-bold">₱320.00</p>
+                            <button onclick="addToCart('Snake Plant',320)" class="btn btn-green w-100">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card card-shadow h-100">
+                        <div class="card-body">
+                            <h4>Succulent Set</h4>
+                            <p>Cute and easy to grow succulents</p>
+                            <p class="fw-bold">₱280.00</p>
+                            <button onclick="addToCart('Succulent Set',280)" class="btn btn-green w-100">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
     
-    <section id="order" style="background: white;">
+    <section id="community" class="py-5">
         <div class="container">
-            <h2>Your Order 🛒</h2>
-            
-            
-            <div class="cart-section">
-                <h3>Sho
+            <h2 class="text-center fw-bold text-success mb-5">Community Garden Events</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card card-shadow p-4 h-100">
+                        <h4>🌻 Planting Workshop</h4>
+                        <p>Join us every Saturday morning to learn how to grow your own vegetables!</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card card-shadow p-4 h-100">
+                        <h4>♻️ Plant Swap Day</h4>
+                        <p>Bring your extra plants and swap them with other plant lovers in our community!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="cart" class="py-5 bg-white">
+        <div class="container">
+            <h2 class="text-center fw-bold text-success mb-5">Your Shopping Cart</h2>
+            <div class="card card-shadow p-4">
+                <ul id="cartList" class="list-group mb-3"></ul>
+                <h4>Total Amount: ₱<span id="totalPrice">0</span>.00</h4>
+                <hr>
+                <h5>Checkout Form</h5>
+                <form id="checkoutForm">
+                    <div class="mb-3">
+                        <label>Full Name</label>
+                        <input type="text" id="customerName" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Complete Address</label>
+                        <textarea id="customerAddress" class="form-control" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label>Contact Number</label>
+                        <input type="tel" id="customerContact" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-green">Submit Order</button>
+                </form>
+                <div id="orderMessage" class="mt-3 alert alert-success d-none">✅ Order successfully submitted! Thank you for shopping at GreenNook!</div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="contact" class="py-5">
+        <div class="container">
+            <h2 class="text-center fw-bold text-success mb-5">Contact GreenNook</h2>
+            <div class="card card-shadow p-4">
+                <p><strong>Address:</strong> Tuktukan, Guiguinto Bulacan </p>
+                <p><strong>Email:</strong> greennook_plantshop@gmail.com </p>
+                <p><strong>Mobile:</strong> +639974979741 </p>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer class="navbar-bg text-white py-3">
+        <div class="container text-center">
+            <p>&copy; 2026 GreenNook - Local Plant Shop & Community Garden. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let cart = [];
+
+        function renderCart(){
+            const cartList = document.getElementById("cartItems");
+            const totalPriceTag = document.getElementById("cartTotal");
+
+            cartList.innerHTML = "";
+            let total = 0;
+
+            cart.forEach((item, index)=>{
+                total += item.price;
+                const li = document.createElement("li");
+                li.className = "list-group-item d-flex justify-content-between";
+                li.innerHTML = `<span>${item.name}</span><span>₱${item.price.toFixed(2)}</span>`;
+                 cartList.appendChild(li);
+            });
+
+            totalPriceTag.innerText = "₱" + total.toFixed(2);
+        }
+
+        function addToCart(productName, productPrice){
+            cart.push({name:productName, price:productPrice});
+            renderCart();
+            alert(productName + " has been added to your cart!");
+        }
+
+        document.getElementById("checkoutForm").addEventListener("submit", function(e){
+            e.preventDefault();
+            document.getElementById("orderMessage").classList.remove("d-none");
+        })
+    </script>
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[char]);
+    }
+    <script>
+        document.getElementById("checkoutForm")
+.addEventListener("submit", function(event) {
+  event.preventDefault();
+  const name = document.getElementById("fullname").value;
+  const email = document.getElementById("email").value;
+  const phone = document.getElementById("phone").value;
+  const address = document.getElementById("address").value;
+  
+  if (!name || !email || !phone || !address) {
+    alert("⚠️ Please fill out ALL fields!");
+    return;
+  }
+  
+  alert(✅ Thank you, ${name}!\nYour order has been submitted!);
+  this.reset();
+});
+    </script>
+
+</body>
+</html>
